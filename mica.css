@@ -1,23 +1,22 @@
 :root {
     /* coloring */
-    --main-color: #607bF1; /* Main color */
+    --main-color: #6b92fa; /* Main color */
 	--second-color: linear-gradient(0deg, #384ba3d0, #6b92faff) no-repeat;
 	--third-color: linear-gradient(0deg, #29354bd0, #384ba3d0) no-repeat;
-	--subtle-color: rgb(160, 175, 200, .2); /* for subtle background that doesn't need to pop out */
+	--subtle-color: rgb(160, 175, 200, .15); /* for subtle background that doesn't need to pop out */
 	--border-color: rgb(160, 190, 240, .4);
-	--border-thin-color: rgb(200, 210, 240, .15);
+	--border-thin-color: rgb(200, 210, 240, .1);
 	--textbox-color: linear-gradient(0deg,  rgb(180, 200, 240, .4), rgb(100, 140, 200, .4)) no-repeat;
 
 	/* App background */
     --background-overlay: rgba(0, 0, 0, .0); /* A filter layer between the background image and the main Discord functions */
-	--main-overlay: rgba(0, 0, 0, .6); /* background of main function */
-    --layer-filter: 15px; /* Blur effect */
+	--main-overlay: rgba(0, 0, 0, .5); /* background of main function */
+    --layer-filter: 25px; /* Blur effect */
     --background-image: url(https://cdn.imgchest.com/files/7b238065c51e.jpg); /* Remember to use the correct url to your image */
 	--background-position: center;
 	--shadow: 1px 1px 1px 1px rgb(0, 0, 0, .3);
     --shadow-inner: inset 0px 0px 3px 1px var(--border-color);
 	--shadow-inner-thin: inset 0px 0px 0px 1px var(--border-thin-color);
-
 
     /* Channel color */
 	--channel-hover: rgb(255, 255, 255);
@@ -35,7 +34,7 @@
     --text-faded: rgb(128, 149, 186); 
 
 	/* sizing */
-	--server-column-width: 72px;
+	--custom-guild-list-width: 64px;
 }
 
 /* Change font */
@@ -79,7 +78,7 @@
 	inset: 0;
 	border-radius: 12px;
 	background: var(--main-overlay);
-	margin: 0px 0px 0px var(--server-column-width);
+	margin: 0px 0px 0px var(--custom-guild-list-width);
 	backdrop-filter: blur(var(--layer-filter));
 	box-shadow: var(--shadow), var(--shadow-inner);
 }
@@ -164,13 +163,13 @@
 	padding-top: 0 !important;
 }
 .guilds_pog62O {
-	width: var(--server-column-width) !important;
+	width: var(--custom-guild-list-width) !important;
 }
 .unreadMentionsIndicatorBottom_ef3116, .unreadMentionsIndicatorTop_ef3116 {
-	width: var(--server-column-width) !important;
+	width: var(--custom-guild-list-width) !important;
 }
 .listItem__650eb {
-	width: var(--server-column-width) !important;
+	width: var(--custom-guild-list-width) !important;
 }
 .scroller_ef3116 {
 	padding-top: 0;
@@ -269,6 +268,7 @@
 /* Main chat*/
 .page_pog62O {
 	padding: 0 12px 12px 0;
+	border: none !important;
 }
 .chat_z_gUBg {
 	border: none !important;
@@ -347,11 +347,11 @@
 .grid_XyW1ZT {
 	padding: 16px;
 }
-.file__0ccae, .wrapperAudio_cf09d8 {	
+.file_-9z-XO, .wrapperAudio_cf09d8 {	
 	background: var(--third-color);
-	border: 1px solid var(--border-color);
+	border: none;
 	border-radius: 8px;
-	box-shadow: var(--shadow);
+	box-shadow: var(--shadow), var(--shadow-inner-thin);
 }
 .container__040f0 .popover_f84418 {
 	border-radius: 8px;
@@ -360,10 +360,17 @@
 	overflow: hidden;
 	padding: 0;
 }
-.nonMediaMosaicItem__06ab4 {
-	top: 4px;
-	right: 4px;
-	outline: none;
+.mosaicItem_BwHv05 {
+	background: var(--subtle-color);
+	box-shadow: var(--shadow), var(--shadow-inner-thin);
+	border-radius: 8px;
+}
+.textContainer_BOOBu-, .footer_BOOBu- {
+	background: transparent;
+	border: none;
+}
+.textContainer_BOOBu- {
+	border-bottom: 1px solid var(--border-color)
 }
 
 /* Jump bar */
@@ -709,18 +716,15 @@
 }
 .selected_Wx6SnQ .linkTop_TNyK-N {
 	background: var(--third-color);
-	box-shadow: var(--shadow), var(--shadow-inner-thin);
+	/*box-shadow: var(--shadow), var(--shadow-inner-thin);*/
 	&:hover {
 		background: var(--second-color);
 	}
 }
-.modeSelected_TNyK-N .linkTop_TNyK-N {
-	background: var(--third-color);
-}
-.spineBorder_reDhww {
+.spineBorder_BDnZBk {
 	display: none;
 }
-.spine_reDhww {
+.spine_BDnZBk {
 	left: 12px;
 	color: var(--main-color);
 }
@@ -1251,6 +1255,7 @@
 }
 .list_BkGrJJ, .grid_BkGrJJ {
 	scrollbar-width: none;
+	padding: 0 12px;
 }
 .tagList_BkGrJJ {
 	overflow: visible;
@@ -1585,7 +1590,7 @@
 }
 
 /* User profile popout */
-.root__49fc1:has(.outer_c0bea0) {
+.root__49fc1:has(.outer_P1YEjQ) {
 	background: transparent;
 	overflow: visible;
 }
@@ -1593,14 +1598,14 @@
 	background: transparent;
 	backdrop-filter: none !important;
 }
-.outer_c0bea0 {
+.outer_P1YEjQ {
 	background: var(--background-image) left top / cover no-repeat fixed;
 	padding: 0 !important;
 	border-radius: 8px !important;
 	box-shadow: var(--shadow);
 	border: none !important;
 }
-.inner_c0bea0 {
+.inner_P1YEjQ {
 	gap: 0 !important;
 	padding: 0 !important;
 	border: 1px solid var(--border-color);
@@ -1620,7 +1625,11 @@
 .user-profile-modal-v2 :where(.banner__68edb) {
 	border-radius: 0;
 }
-:not(.menuOverlay_ce8328).overlay_c0bea0 {
+.body_NOlkhE {
+	gap: 4px;
+	padding: 4px 16px !important;
+}
+:not(.menuOverlay_ce8328).overlay_P1YEjQ {
 	background: var(--subtle-color);
 	border: 1px solid var(--border-color);
 	box-shadow: var(--shadow);
@@ -1659,7 +1668,7 @@
 .note_f37d39 {
 	margin: 0;
 }
-.footer__7f9c0 {
+.footer_NOlkhE {
 	z-index: 1;
 	border-top: none;
 }
@@ -1673,57 +1682,24 @@
 	padding: 8px !important;
 	scrollbar-width: none;
 }
-.user-profile-popout .container_ab8609 {
+.user-profile-popout .container_rmCN9_ {
 	display: none;
 	top: 112px;
     left: 112px;
 	z-index: 3;
 }
-.user-profile-modal-v2 .container_ab8609 {
+.user-profile-modal-v2 .container_rmCN9_ {
 	display: none;
     top: 172px;
     left: 172px;
 	z-index: 3;
 }
-.avatar__75742:hover ~ .container_ab8609 {
+.avatar_WRLIGC:hover ~ .container_rmCN9_ {
 	display: block;
 }
 .headerButtons__24502 {
 	padding-top: 0;
 }
-.hasLeading__0f084 {
-	border: none;
-	outline: none !important; 
-	background: transparent;
-	transition: background 300ms ease-in-out;
-	&:focus-within {
-		background: var(--second-color) !important;
-		box-shadow: var(--shadow);
-		border-radius: 8px;
-		border: 1px solid var(--border-color);
-	}
-}
-:not(.hasLeading__0f084) > .input__0ed4f {
-	border: 1px solid transparent !important;
-	background: rgb(from var(--main-color) r g b / 0.05) !important;
-	transition: 300ms ease-in-out;
-	border-radius: 8px;
-	&::placeholder {
-		color: var(--text-standard);
-	}
-	&:focus-within {
-		background: rgb(from var(--main-color) r g b / 0.2) !important;
-		box-shadow: var(--shadow);
-		border-color: var(--border-color) !important;
-	}
-}
-.note_f37d39 {
-	margin: 0;
-}
-.footer__7f9c0 {
-	z-index: 1;
-	border-top: none;
-}
 .tabBar_d1d9f3 {
     gap: 4px;
     border-bottom: none;
@@ -1734,19 +1710,19 @@
 	padding: 8px !important;
 	scrollbar-width: none;
 }
-.user-profile-popout .container_ab8609 {
+.user-profile-popout .container_rmCN9_ {
 	display: none;
 	top: 112px;
     left: 112px;
 	z-index: 3;
 }
-.user-profile-modal-v2 .container_ab8609 {
+.user-profile-modal-v2 .container_rmCN9_ {
 	display: none;
     top: 172px;
     left: 172px;
 	z-index: 3;
 }
-.avatar__75742:hover ~ .container_ab8609 {
+.avatar_WRLIGC:hover ~ .container_rmCN9_ {
 	display: block;
 }
 .headerButtons__24502 {
@@ -1755,32 +1731,38 @@
 .body__5be3e {
 	padding: 4px 16px 8px !important;
 }
-.outer_ab8609 {
+.outer_rmCN9_ {
 	background: transparent;
 	overflow: visible;
 	border: none !important;
 	box-shadow: none;
 }
-.inner_ab8609,
-.outer_ab8609:before,
-.outer_ab8609:after {
-    background: var(--third-color) !important;
-	border: 1px solid var(--border-color);
-	box-shadow: var(--shadow);
-}
-.inner_ab8609 {
+
+.inner_rmCN9_ {
+	background: transparent;
 	padding: 4px 8px;
-	border-radius: 8px;
+	border-radius: 6px;
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		z-index: -1;
+	}
 }
-.outer_ab8609:hover:before,
-.outer_ab8609:hover:after {
-	background: var(--second-color) !important;
+.inner_rmCN9_:after,
+.outer_rmCN9_:before,
+.outer_rmCN9_:after {
+    background: var(--third-color) !important;
+	box-shadow: var(--shadow), var(--shadow-inner-thin);
+	backdrop-filter: blur(var(--layer-filter));
 }
-.outer_ab8609:before {
+
+.outer_rmCN9_:before {
 	top: -24px;
 	left: 6px;
 }
-.outer_ab8609:after {
+.outer_rmCN9_:after {
 	top: -36px;
 	left: -6px;
 }
@@ -1935,7 +1917,7 @@
 	border-top: 1px solid var(--shadow-color);
 }
 .bd-store-card {
-	background: var(--thurd-color);
+	background: var(--third-color);
 	border: none;
 	box-shadow: var(--shadow);
 }
