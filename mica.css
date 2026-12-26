@@ -455,8 +455,8 @@
 }
 
 /* On-hover reaction bar */
-.buttonContainer_2i8Bfm .popoverReactionHoverBar_f84418,
-.buttonContainer_2i8Bfm .popoverReactionHoverBar_f84418:hover {
+.popover_DpHsW6.popover_DpHsW6,
+.popover_DpHsW6.popover_DpHsW6:hover {
 	border: none !important;
 	background: transparent;
 	border-radius: 8px;
@@ -465,7 +465,7 @@
 	padding: 0;
 	overflow: hidden;
 }
-.hoverBarButton_f84418 {
+.hoverBarButton_DpHsW6.hoverBarButton_DpHsW6 {
 	background: var(--third-color);
 	height: 28px;
 	width: 28px;
@@ -476,16 +476,10 @@
 		background: var(--second-color) !important;
 	}
 }
-.separator_f84418 {
+.separator_DpHsW6 {
 	display: none;
 }
-.buttonInner__34c2c, .addReactButton__34c2c {
-	background: var(--third-color);
-	&:hover {
-		background: var(--second-color);
-		border-color: transparent;
-	}
-}
+
 /* New pill */
 .unreadPill_4TfzT5 {
 	padding-top: 2px;
@@ -715,7 +709,7 @@
 }
 .selected_Wx6SnQ .linkTop_TNyK-N {
 	background: var(--third-color);
-	/*box-shadow: var(--shadow), var(--shadow-inner-thin);*/
+	box-shadow: var(--shadow), var(--shadow-inner-thin);
 	&:hover {
 		background: var(--second-color);
 	}
@@ -1067,7 +1061,7 @@
 	box-shadow: var(--shadow), var(--shadow-inner-thin);
 	border-radius: 6px;
 }
-.member_86es0b {
+.member_86es0b, .member_Iy0c7A {
 	background: transparent;
 	margin-left: 0;
 	border-radius: 0;
@@ -1085,6 +1079,7 @@
 	width: inherit;
 	background: transparent;
 	margin-left: 12px;
+	border: none;
 }
 .members_86es0b:not(.container_86es0b .members_86es0b) {
 	width: inherit;
