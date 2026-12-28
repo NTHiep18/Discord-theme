@@ -458,8 +458,9 @@
 .popover_DpHsW6.popover_DpHsW6,
 .popover_DpHsW6.popover_DpHsW6:hover {
 	border: none !important;
-	background: transparent;
-	border-radius: 8px;
+	background: var(--main-overlay);
+	backdrop-filter: blur(var(--layer-filter));
+	border-radius: 6px;
 	box-shadow: var(--shadow), var(--shadow-inner) !important;
 	outline: none !important;
 	padding: 0;
@@ -1593,7 +1594,7 @@
 	backdrop-filter: none !important;
 }
 .outer_P1YEjQ {
-	background: var(--background-image) left top / cover no-repeat fixed;
+	background: transparent;
 	padding: 0 !important;
 	border-radius: 8px !important;
 	box-shadow: var(--shadow);
