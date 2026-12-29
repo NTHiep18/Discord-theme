@@ -467,7 +467,7 @@
 	overflow: hidden;
 }
 .hoverBarButton_DpHsW6.hoverBarButton_DpHsW6 {
-	background: var(--third-color);
+	background: transparent;
 	height: 28px;
 	width: 28px;
 	box-shadow: none !important;
