@@ -1594,18 +1594,19 @@
 	backdrop-filter: none !important;
 }
 .outer_P1YEjQ {
-	background: transparent;
 	padding: 0 !important;
 	border-radius: 8px !important;
-	box-shadow: var(--shadow);
+	background: var(--main-overlay);
+	backdrop-filter: blur(var(--layer-filter));
+	box-shadow: var(--shadow), var(--shadow-inner);
 	border: none !important;
 }
 .inner_P1YEjQ {
+	background: transparent;
 	gap: 0 !important;
 	padding: 0 !important;
 	border: 1px solid var(--border-color);
-	background: var(--main-overlay);
-	backdrop-filter: blur(var(--layer-filter));
+
 	border-radius: 8px !important;
 }
 .profile__9c3be {
@@ -1622,7 +1623,13 @@
 }
 .body_NOlkhE {
 	gap: 4px;
-	padding: 4px 16px !important;
+	padding: 12px !important;
+}
+.managed_IqWmhA:before {
+	background: var(--subtle-color);
+	box-shadow: var(--shadow), var(--shadow-inner-thin);
+	border-radius: 4px;
+	border: none;
 }
 :not(.menuOverlay_ce8328).overlay_P1YEjQ {
 	background: var(--subtle-color);
@@ -1666,6 +1673,7 @@
 .footer_NOlkhE {
 	z-index: 1;
 	border-top: none;
+	padding: 0 12px 12px !important;
 }
 .tabBar_d1d9f3 {
     gap: 4px;
@@ -1760,6 +1768,9 @@
 .outer_rmCN9_:after {
 	top: -36px;
 	left: -6px;
+}
+.scrim_od1dl1 {
+	background: transparent;
 }
 
 /* Inbox */
